@@ -50,7 +50,7 @@ Rolling beta versions use `<major>.<minor>.<GitHub run number>`, with the same r
 
 To receive stable and rolling beta updates through AltStore Classic or SideStore, add the source manifest:
 
-`https://raw.githubusercontent.com/hikaps/Rigel/develop/altstore/source.json`
+`https://raw.githubusercontent.com/hikaps/Rigel/altstore/altstore/source.json`
 
 The published IPAs are ad-hoc signed; AltStore or SideStore re-signs them with your own Apple ID during installation. A free Apple ID normally requires a refresh about every seven days and is subject to Apple's device and app limits. To build from source instead, see [AGENTS.md](AGENTS.md) for the development setup.
 

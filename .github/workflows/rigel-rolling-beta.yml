@@ -18,7 +18,7 @@ on:
 
 # A newer beta supersedes an older beta, but beta and stable publication jobs
 # use a separate non-cancelling lock below so they cannot overwrite each other's
-# shared develop manifest.
+# shared altstore manifest.
 concurrency:
   group: beta-ipa
   cancel-in-progress: true
@@ -128,12 +128,12 @@ jobs:
           ASSET_NAME="Rigel-beta-${SHA:0:7}.ipa"
           IPA="build/$ASSET_NAME"
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/beta/$ASSET_NAME"
-          SOURCE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/develop/altstore/source.json"
+          SOURCE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/altstore/altstore/source.json"
           ICON_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/develop/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
 
-          git fetch origin develop
+          git fetch origin altstore
           MANIFEST_WORKTREE="${RUNNER_TEMP}/manifest"
-          git worktree add --detach "$MANIFEST_WORKTREE" origin/develop
+          git worktree add --detach "$MANIFEST_WORKTREE" origin/altstore
           trap 'git worktree remove --force "$MANIFEST_WORKTREE"' EXIT
           MANIFEST_SOURCE="$MANIFEST_WORKTREE/altstore/source.json"
 
@@ -159,9 +159,9 @@ jobs:
           git -C "$MANIFEST_WORKTREE" add altstore/source.json
           if ! git -C "$MANIFEST_WORKTREE" diff --cached --quiet; then
             git -C "$MANIFEST_WORKTREE" commit -m "chore: update AltStore source (beta) [skip ci]"
-            git -C "$MANIFEST_WORKTREE" push origin HEAD:develop || {
-              git -C "$MANIFEST_WORKTREE" fetch origin develop
-              git -C "$MANIFEST_WORKTREE" rebase origin/develop
-              git -C "$MANIFEST_WORKTREE" push origin HEAD:develop
+            git -C "$MANIFEST_WORKTREE" push origin HEAD:altstore || {
+              git -C "$MANIFEST_WORKTREE" fetch origin altstore
+              git -C "$MANIFEST_WORKTREE" rebase origin/altstore
+              git -C "$MANIFEST_WORKTREE" push origin HEAD:altstore
             }
           fi
