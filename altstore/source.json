@@ -65,12 +65,12 @@
       },
       "versions": [
         {
-          "version": "1.1.84",
-          "buildVersion": "84",
-          "date": "2026-11-13T23:43:48Z",
-          "downloadURL": "https://github.com/hikaps/Rigel/releases/download/beta/Rigel-beta-7d4d72e.ipa",
-          "localizedDescription": "Rolling beta build 84. This IPA is ad-hoc signed and will be re-signed by AltStore or SideStore.",
-          "size": 10385493,
+          "version": "1.1.85",
+          "buildVersion": "85",
+          "date": "2026-12-01T02:08:06Z",
+          "downloadURL": "https://github.com/hikaps/Rigel/releases/download/beta/Rigel-beta-d6afd42.ipa",
+          "localizedDescription": "Rolling beta build 85. This IPA is ad-hoc signed and will be re-signed by AltStore or SideStore.",
+          "size": 10385495,
           "minOSVersion": "16.0"
         }
       ]
