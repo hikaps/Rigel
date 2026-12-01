@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 # A newer stable supersedes an older stable. The publication job has a shared
-# non-cancelling manifest lock so beta and stable cannot race on develop.
+# non-cancelling manifest lock so beta and stable cannot race on altstore.
 concurrency:
   group: stable-release
   cancel-in-progress: true
@@ -124,14 +124,14 @@ jobs:
           IPA="build/$ASSET_NAME"
           TAG="v${STABLE_VERSION}"
           DOWNLOAD_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/$ASSET_NAME"
-          SOURCE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/develop/altstore/source.json"
+          SOURCE_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/altstore/altstore/source.json"
           ICON_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/develop/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
 
-          # Generate against the latest develop snapshot so stable publication
-          # retains the beta entry and never overwrites develop from main.
-          git fetch origin develop
+          # Generate against the latest altstore snapshot so stable publication
+          # retains the beta entry and never overwrites altstore from main.
+          git fetch origin altstore
           MANIFEST_WORKTREE="${RUNNER_TEMP}/manifest"
-          git worktree add --detach "$MANIFEST_WORKTREE" origin/develop
+          git worktree add --detach "$MANIFEST_WORKTREE" origin/altstore
           trap 'git worktree remove --force "$MANIFEST_WORKTREE"' EXIT
           MANIFEST_SOURCE="$MANIFEST_WORKTREE/altstore/source.json"
 
@@ -157,9 +157,9 @@ jobs:
           git -C "$MANIFEST_WORKTREE" add altstore/source.json
           if ! git -C "$MANIFEST_WORKTREE" diff --cached --quiet; then
             git -C "$MANIFEST_WORKTREE" commit -m "chore: update AltStore source (stable) [skip ci]"
-            git -C "$MANIFEST_WORKTREE" push origin HEAD:develop || {
-              git -C "$MANIFEST_WORKTREE" fetch origin develop
-              git -C "$MANIFEST_WORKTREE" rebase origin/develop
-              git -C "$MANIFEST_WORKTREE" push origin HEAD:develop
+            git -C "$MANIFEST_WORKTREE" push origin HEAD:altstore || {
+              git -C "$MANIFEST_WORKTREE" fetch origin altstore
+              git -C "$MANIFEST_WORKTREE" rebase origin/altstore
+              git -C "$MANIFEST_WORKTREE" push origin HEAD:altstore
             }
           fi
